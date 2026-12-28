@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/rps", "destination": "hady-zen/rps.html" },
+    { "source": "/sdx", "destination": "hady-zen/sdx.html" },
+    { "source": "/chess", "destination": "hady-zen/chess.html" }
+  ]
+}
