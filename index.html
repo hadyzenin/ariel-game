@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elvaria Mini Game - hady</title>
+<style>
+       * {
+    -webkit-user-select:none;
+    user-select:none;
+    -webkit-touch-callout:none;
+       }
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',sans-serif; }
+  html { -webkit-text-size-adjust:100%; }
+  body {
+    width:100%; min-height:100dvh; overflow-x:hidden;
+    color:#fff; padding:clamp(20px,5vw,40px) 0;
+    font-size:clamp(14px,2.5vw,17px);
+    background:
+      radial-gradient(circle at 15% 10%, rgba(124,58,237,.45), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(236,72,153,.35), transparent 40%),
+      #0b0b14;
+  }
+  .wrap { width:min(100% - 32px, 880px); margin-inline:auto; }
+  img, canvas, iframe, video { max-width:100%; height:auto; display:block; }
+  h1 { text-align:center; font-size:clamp(28px,7vw,46px); }
+  h1 span {
+    background:linear-gradient(90deg,#a78bfa,#f472b6,#fbbf24);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .sub { text-align:center; color:#a1a1b5; margin:8px 0 clamp(22px,5vw,32px); }
+  .grid {
+    display:grid; gap:16px;
+    grid-template-columns:repeat(auto-fit, minmax(min(230px,100%), 1fr));
+  }
+  .card {
+    display:block; text-decoration:none; color:#fff;
+    padding:clamp(20px,4vw,26px) clamp(16px,3.5vw,22px);
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1);
+    border-radius:20px; backdrop-filter:blur(8px);
+    transition:.25s; -webkit-tap-highlight-color:transparent;
+  }
+  .card:hover { transform:translateY(-6px); border-color:rgba(255,255,255,.35); background:rgba(255,255,255,.09); }
+  .card:active { transform:scale(.98); }
+  .icon { font-size:clamp(36px,9vw,44px); margin-bottom:14px; }
+  .card h2 { font-size:clamp(19px,4.5vw,21px); margin-bottom:6px; }
+  .card p { color:#a1a1b5; font-size:14px; line-height:1.5; }
+  .tag {
+    display:inline-block; margin-top:16px; padding:5px 12px; font-size:12px;
+    border-radius:999px; background:rgba(167,139,250,.18); color:#c4b5fd;
+  }
+  footer { text-align:center; color:#5c5c70; font-size:13px; margin-top:clamp(26px,6vw,36px); line-height:1.7; }
+  .copyright b {
+    background:linear-gradient(90deg,#a78bfa,#f472b6);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+
+  @media (max-width:480px) {
+    .grid { grid-template-columns:1fr; }
+    .card:hover { transform:none; }
+  }
+  @media (min-width:481px) and (max-width:760px) {
+    .grid { grid-template-columns:repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Elvaria <span>Games</span></h1>
+  <p class="sub">Mainkan game Elvaria, kumpulin skor, tuker jadi yen dan exp</p>
+
+  <div class="grid">
+    <a class="card" href="/rps">
+      <div class="icon">✊✌️✋</div>
+      <h2>RPS</h2>
+      <p>Batu, gunting, kertas lawan Elvaria. Cepet, simpel, nagih.</p>
+      <span class="tag">Main sekarang →</span>
+    </a>
+
+    <a class="card" href="/sdx">
+      <div class="icon">🕹️</div>
+      <h2>SDX</h2>
+      <p>Uji kesabaran nyatuin angka sampai penuh.</p>
+      <span class="tag">Main sekarang →</span>
+    </a>
+
+    <a class="card" href="/chess">
+      <div class="icon">♟️</div>
+      <h2>Chess</h2>
+      <p>Catur lawan Elvaria, pikir sebelum jalan.</p>
+      <span class="tag">Main sekarang →</span>
+    </a>
+  </div>
+
+  <footer>
+    Link game hanya didapat dari Elvaria 
+    <div class="copyright">© </span> <b>Hady Zen'in</b> • Nebula Dynamics</div>
+  </footer>
+</div>
+
+<script>
+  if (location.search) {
+    document.querySelectorAll(".card").forEach(a => a.href += location.search)
+  }
+  document.addEventListener("copy", e => e.preventDefault())
+  document.addEventListener("contextmenu", e => e.preventDefault())
+  document.addEventListener("selectstart", e => e.preventDefault())
+  document.addEventListener("dragstart", e => e.preventDefault())
+</script>
+</body>
+</html>
